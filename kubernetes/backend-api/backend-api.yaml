@@ -24,7 +24,6 @@ spec:
       labels:
         app: backend-api
         component: backend
-        app.kubernetes.io/part-of: aws-ha-eks-microservices
     spec:
       terminationGracePeriodSeconds: 30
       containers:
