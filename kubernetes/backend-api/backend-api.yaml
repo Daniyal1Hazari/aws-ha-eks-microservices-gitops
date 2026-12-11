@@ -1,0 +1,77 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-api
+  namespace: microservices
+  labels:
+    app: backend-api
+    app.kubernetes.io/part-of: aws-ha-eks-microservices
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: backend-api
+        app.kubernetes.io/part-of: aws-ha-eks-microservices
+    spec:
+      containers:
+        - name: backend-api
+          image: 769455123537.dkr.ecr.ap-south-1.amazonaws.com/ha-backend:backend-api-v2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: backend-api
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-api
+  namespace: microservices
+  labels:
+    app: backend-api
+    app.kubernetes.io/part-of: aws-ha-eks-microservices
+spec:
+  type: ClusterIP
+  selector:
+    app: backend-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
