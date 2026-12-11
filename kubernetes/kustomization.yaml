@@ -11,3 +11,4 @@ resources:
   - product-service/product-service.yaml
   - order-service/order-service.yaml
   - ingress/frontend-ingress.yaml
+  - data-change/data-change-audit.yaml
