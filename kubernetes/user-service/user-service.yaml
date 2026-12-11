@@ -24,7 +24,6 @@ spec:
       labels:
         app: user-service
         component: microservice
-        app.kubernetes.io/part-of: aws-ha-eks-microservices
     spec:
       serviceAccountName: user-service-sa
       terminationGracePeriodSeconds: 30
