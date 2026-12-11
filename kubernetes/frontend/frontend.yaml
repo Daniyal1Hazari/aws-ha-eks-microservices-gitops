@@ -6,9 +6,11 @@ metadata:
   namespace: microservices
   labels:
     app: frontend
+    component: frontend
     app.kubernetes.io/part-of: aws-ha-eks-microservices
 spec:
   replicas: 2
+  revisionHistoryLimit: 5
   selector:
     matchLabels:
       app: frontend
@@ -21,12 +23,14 @@ spec:
     metadata:
       labels:
         app: frontend
+        component: frontend
         app.kubernetes.io/part-of: aws-ha-eks-microservices
     spec:
+      terminationGracePeriodSeconds: 30
       containers:
         - name: frontend
           image: 769455123537.dkr.ecr.ap-south-1.amazonaws.com/ha-frontend:frontend-v3
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 80
@@ -36,20 +40,29 @@ spec:
               path: /
               port: http
             initialDelaySeconds: 5
-            periodSeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
           livenessProbe:
             httpGet:
               path: /
               port: http
             initialDelaySeconds: 15
-            periodSeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 3
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            failureThreshold: 30
+            periodSeconds: 10
+            timeoutSeconds: 1
           resources:
             requests:
-              cpu: 100m
-              memory: 128Mi
+              cpu: 50m
+              memory: 64Mi
             limits:
-              cpu: 500m
-              memory: 512Mi
+              cpu: 250m
+              memory: 128Mi
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: topology.kubernetes.io/zone
@@ -65,6 +78,7 @@ metadata:
   namespace: microservices
   labels:
     app: frontend
+    component: frontend
     app.kubernetes.io/part-of: aws-ha-eks-microservices
 spec:
   type: ClusterIP
