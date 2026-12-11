@@ -8,8 +8,8 @@ metadata:
     app.kubernetes.io/part-of: aws-ha-eks-microservices
     app.kubernetes.io/component: data-change-audit
 data:
-  last-request-id: "not-yet-submitted"
-  last-record-id: "none"
+  last-request-id: "48899113242-1"
+  last-record-id: "user-1003"
   last-table: "HAUsers"
-  last-operation: "none"
-  last-status: "not-started"
+  last-operation: "PutItem"
+  last-status: "success"
