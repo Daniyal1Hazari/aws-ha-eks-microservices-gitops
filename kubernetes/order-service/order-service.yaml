@@ -24,7 +24,6 @@ spec:
       labels:
         app: order-service
         component: microservice
-        app.kubernetes.io/part-of: aws-ha-eks-microservices
     spec:
       serviceAccountName: order-service-sa
       terminationGracePeriodSeconds: 30
