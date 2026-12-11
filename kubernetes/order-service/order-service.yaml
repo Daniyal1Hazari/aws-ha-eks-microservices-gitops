@@ -29,7 +29,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: order-service
-          image: 769455123537.dkr.ecr.ap-south-1.amazonaws.com/ha-backend:order-service-v1
+          image: 769455123537.dkr.ecr.ap-south-1.amazonaws.com/ha-backend:order-service-03b268f4483597ccd3820f7e6ef1af25a3b9f51a
           imagePullPolicy: Always
           ports:
             - name: http
