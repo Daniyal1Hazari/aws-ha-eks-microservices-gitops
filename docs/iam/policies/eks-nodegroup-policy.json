@@ -1,0 +1,20 @@
+
+{
+  "rolePurpose": "Amazon EKS Worker Node IAM Role",
+  "policies": [
+    {
+      "policyName": "AmazonEKSWorkerNodePolicy",
+      "policyType": "AWS Managed Policy",
+      "policyArn": "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+      "purpose": "Provides worker nodes with permissions required to connect to the EKS cluster and manage node operations."
+    },
+    {
+      "policyName": "AmazonEC2ContainerRegistryPullOnly",
+      "policyType": "AWS Managed Policy",
+      "policyArn": "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly",
+      "purpose": "Allows worker nodes to pull container images from Amazon ECR."
+    }
+  ],
+  "region": "ap-south-1",
+  "documentation": "https://docs.aws.amazon.com/eks/latest/userguide/create-node-role.html"
+}
