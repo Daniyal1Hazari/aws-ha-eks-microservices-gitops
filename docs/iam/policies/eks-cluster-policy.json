@@ -1,0 +1,10 @@
+
+{
+  "policyName": "AmazonEKSClusterPolicy",
+  "policyType": "AWS Managed Policy",
+  "policyArn": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+  "service": "Amazon EKS",
+  "purpose": "Provides the EKS cluster control plane with the AWS permissions required to manage cluster-related resources.",
+  "region": "ap-south-1",
+  "documentation": "https://docs.aws.amazon.com/eks/latest/userguide/cluster-iam-role.html"
+}
