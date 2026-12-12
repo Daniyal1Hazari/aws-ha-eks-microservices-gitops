@@ -1,0 +1,25 @@
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EKSProductServicePodIdentityAssumeRole",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "pods.eks.amazonaws.com"
+      },
+      "Action": [
+        "sts:AssumeRole",
+        "sts:TagSession"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:SourceAccount": "769455123537"
+        },
+        "ArnEquals": {
+          "aws:SourceArn": "arn:aws:eks:ap-south-1:769455123537:cluster/ha-eks-microservices-cluster"
+        }
+      }
+    }
+  ]
+}
